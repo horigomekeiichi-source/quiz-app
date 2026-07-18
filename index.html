@@ -1,53 +1,37 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一般常識クイズ</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一般常識クイズ</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
+  <div class="quiz-container">
+    <header>
+      <h1>一般常識クイズ</h1>
+      <p id="progress" class="progress"></p>
+    </header>
 
-    <div id="start-screen" class="screen">
-      <div class="card">
-        <h1>一般常識クイズ</h1>
-        <p class="subtitle">全5問・4択形式</p>
-        <button id="start-btn" class="btn btn-primary">スタート</button>
-      </div>
-    </div>
+    <main id="start-screen" class="start-screen">
+      <p class="start-description">解体工事に関する一般常識を10問でチェックします。</p>
+      <button id="start-btn" class="start-btn">スタート</button>
+    </main>
 
-    <div id="quiz-screen" class="screen hidden">
-      <div class="card">
-        <div class="progress-header">
-          <span id="question-count" class="question-count">問題 1 / 5</span>
-          <div class="progress-bar">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-        </div>
-        <p id="question-text" class="question-text"></p>
-        <div id="choices" class="choices"></div>
-        <div id="feedback" class="feedback hidden">
-          <span id="feedback-icon" class="feedback-icon"></span>
-          <span id="feedback-text"></span>
-        </div>
-        <button id="next-btn" class="btn btn-primary hidden">次の問題へ →</button>
-      </div>
-    </div>
+    <main id="quiz-screen" hidden>
+      <p id="question-text" class="question-text"></p>
+      <div id="choices" class="choices"></div>
+      <p id="feedback" class="feedback"></p>
+      <button id="next-btn" class="next-btn" hidden>次へ</button>
+    </main>
 
-    <div id="result-screen" class="screen hidden">
-      <div class="card">
-        <h2>クイズ終了！</h2>
-        <div class="score-circle">
-          <span id="score-number" class="score-number"></span>
-          <span id="score-label" class="score-label">/ 10 問正解</span>
-        </div>
-        <p id="score-message" class="score-message"></p>
-        <button id="retry-btn" class="btn btn-primary">もう一度挑戦する</button>
-      </div>
-    </div>
-
+    <main id="result-screen" class="result-screen" hidden>
+      <h2>結果発表</h2>
+      <p id="score-text" class="score-text"></p>
+      <button id="restart-btn" class="restart-btn">もう一度挑戦する</button>
+    </main>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
